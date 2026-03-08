@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Women's Day</title>
+
+<style>
+body{
+font-family:'Segoe UI', Tahoma, sans-serif;
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ffc1d6,#ffe6f2,#ffd9ec);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* Envelope intro */
+.envelope{
+width:220px;
+height:140px;
+background:#ff6fa5;
+position:relative;
+border-radius:6px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+animation:fadeIn 1s ease;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:70px solid #ff8fb8;
+}
+
+.envelope-text{
+position:absolute;
+width:100%;
+text-align:center;
+bottom:10px;
+color:white;
+font-weight:600;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+max-width:650px;
+max-height:80vh;
+overflow-y:auto;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+position:relative;
+z-index:2;
+display:none;
+}
+
+.card::-webkit-scrollbar{width:8px}
+.card::-webkit-scrollbar-thumb{background:#ff6fa5;border-radius:10px}
+
+.photo{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+animation:float 4s ease-in-out infinite;
+}
+
+h1{color:#e91e63;font-size:34px;margin-bottom:5px}
+h2{color:#555;margin-top:0;font-weight:500}
+
+p{font-size:18px;line-height:1.7;color:#555}
+
+button{
+margin-top:18px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#e91e63;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.08);box-shadow:0 8px 20px rgba(0,0,0,0.2)}
+
+.forgive-btn{background:#ff4d88}
+.hidden{display:none}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.heart{position:fixed;color:#ff4d88;font-size:20px;animation:fall linear infinite}
+.sparkle{position:fixed;font-size:14px;color:white;animation:fall linear infinite;opacity:.8}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+/* surprise message */
+.surprise{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+font-size:22px;
+color:#e91e63;
+display:none;
+z-index:5;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="envelope" class="envelope" onclick="openLetter()">
+<div class="envelope-text">Open Letter 💌</div>
+</div>
+
+<div class="card" id="card">
+
+<img class="photo" src="Heer.jpg" alt="Tootttooo">
+
+<h1>Happy Women's Day</h1>
+<h2>For Heeral</h2>
+
+<p>This little page is just for you.</p>
+
+<button onclick="showMessage()">Read My Message</button>
+
+<p id="message" class="hidden"></p>
+
+<div id="forgiveSection" class="hidden">
+<p style="margin-top:20px;font-weight:600">Do you forgive me? 💖</p>
+<button class="forgive-btn" onclick="forgiven()">Yes 😊</button>
+<button onclick="notYet()">Still Thinking 🤔</button>
+<p id="response" style="margin-top:15px;font-weight:500"></p>
+</div>
+
+</div>
+
+<div class="surprise" id="surprise">
+Thank you for forgiving me ❤️<br>
+This really means a lot to me.
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8c6e9d4c1c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const text=`Heeral, I truly want to apologise from the bottom of my heart. If anything I ever did hurt you, made you uncomfortable, or made you feel disrespected, I am genuinely sorry.
+
+Sometimes we realise our mistakes only after thinking deeply about them, and I did the same. I understand that I could have handled things more maturely and with more understanding.
+
+You are genuinely a wonderful person and you deserve kindness, respect and happiness. I respect you a lot and I never want to be the reason for any negativity in your life.
+
+If I ever broke your trust or disappointed you, I am really sorry for that. I truly wish I had handled things better.
+
+This page is not meant to pressure you in any way. It is simply my way of expressing a sincere apology and appreciation for you.
+
+No matter what happens, I truly hope you always stay happy, successful and surrounded by positivity.`;
+
+let i=0;
+
+function openLetter(){
+ document.getElementById("envelope").style.display="none";
+ document.getElementById("card").style.display="block";
+}
+
+function showMessage(){
+ const msg=document.getElementById("message");
+ msg.classList.remove("hidden");
+ typeWriter();
+ document.getElementById("forgiveSection").classList.remove("hidden");
+}
+
+function typeWriter(){
+ if(i<text.length){
+ document.getElementById("message").innerHTML+=text.charAt(i);
+ i++;
+ setTimeout(typeWriter,25);
+ }
+}
+
+function forgiven(){
+ document.getElementById("response").innerText="Thank you... that really means a lot to me ❤️";
+ document.getElementById("surprise").style.display="block";
+}
+
+function notYet(){
+ document.getElementById("response").innerText="That's okay. I'll patiently wait until you do. 🌸";
+}
+
+function createHeart(){
+ const heart=document.createElement('div');
+ heart.classList.add('heart');
+ heart.innerHTML='❤';
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.animationDuration=(Math.random()*3+3)+'s';
+ document.body.appendChild(heart);
+ setTimeout(()=>{heart.remove()},6000);
+}
+
+function createSparkle(){
+ const sparkle=document.createElement('div');
+ sparkle.classList.add('sparkle');
+ sparkle.innerHTML='✦';
+ sparkle.style.left=Math.random()*100+'vw';
+ sparkle.style.animationDuration=(Math.random()*4+3)+'s';
+ document.body.appendChild(sparkle);
+ setTimeout(()=>{sparkle.remove()},7000);
+}
+
+setInterval(createHeart,300);
+setInterval(createSparkle,500);
+
+</script>
+
+</body>
+</html>
